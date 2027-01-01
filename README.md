@@ -29,7 +29,7 @@ From `briefready/backend`:
 mvn spring-boot:run
 ```
 
-The API listens on port `8080`. PostgreSQL and Flyway status are available at `GET /actuator/health`.
+The API listens on port `8082`. PostgreSQL and Flyway status are available at `GET /actuator/health`.
 
 To enable Gemini analysis, configure `GEMINI_API_KEY` in the backend process environment. If it is unset or Gemini cannot provide a usable analysis, BriefReady uses its project-aware demonstration provider and reports that mode in the response. Never put the key in frontend code or commit it.
 
@@ -42,7 +42,7 @@ npm install
 npm run dev
 ```
 
-Open the Vite URL (normally `http://localhost:5173`). Development API requests use the `/api` Vite proxy to reach port `8080`. Set `VITE_API_BASE_URL` only when the deployed frontend needs a different API origin.
+Open the Vite URL (normally `http://localhost:5173`). Development API requests use the `/api` Vite proxy to reach port `8082`. Set `VITE_API_BASE_URL` only when the deployed frontend needs a different API origin.
 
 ## Checks
 
