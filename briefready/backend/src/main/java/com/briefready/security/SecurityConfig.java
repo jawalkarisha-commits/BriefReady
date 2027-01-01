@@ -51,11 +51,25 @@ public class SecurityConfig {
     }
 
     @Bean
-    SecurityFilterChain filterChain(HttpSecurity http, DaoAuthenticationProvider provider) throws Exception {
+    CookieCsrfTokenRepository csrfTokenRepository(
+        @Value("${CSRF_COOKIE_SAME_SITE:Lax}") String sameSite,
+        @Value("${CSRF_COOKIE_SECURE:false}") boolean secure
+    ) {
+        CookieCsrfTokenRepository repository = CookieCsrfTokenRepository.withHttpOnlyFalse();
+        repository.setCookieCustomizer(cookie -> cookie.sameSite(sameSite).secure(secure));
+        return repository;
+    }
+
+    @Bean
+    SecurityFilterChain filterChain(
+        HttpSecurity http,
+        DaoAuthenticationProvider provider,
+        CookieCsrfTokenRepository csrfTokenRepository
+    ) throws Exception {
         return http
             .authenticationProvider(provider)
             .cors(Customizer.withDefaults())
-            .csrf(csrf -> csrf.csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse()))
+            .csrf(csrf -> csrf.csrfTokenRepository(csrfTokenRepository))
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(HttpMethod.GET, "/actuator/health").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/auth/csrf").permitAll()
