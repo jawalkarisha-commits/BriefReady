@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: briefready-backend
+    runtime: docker
+    plan: free
+    region: oregon
+    rootDir: briefready/backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: FRONTEND_ORIGIN
+        value: https://briefready-frontend-one.vercel.app
+      - key: DB_HOST
+        fromDatabase:
+          name: briefready-postgres
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: briefready-postgres
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: briefready-postgres
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: briefready-postgres
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: briefready-postgres
+          property: password
+
+databases:
+  - name: briefready-postgres
+    plan: free
+    region: oregon
+    databaseName: briefready
+    user: briefready
